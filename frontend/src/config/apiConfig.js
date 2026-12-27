@@ -1,0 +1,1 @@
+export const API_BASEURL=`${import.meta.env.VITE_BACKEND_URL}/api/v1/auth`;
