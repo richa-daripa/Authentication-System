@@ -8,10 +8,11 @@ const Verification = () => {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
 
+    const token = searchParams.get("token");
+
     useEffect(() => {
         const verifyUserEmail = async () => {
-            const token = searchParams.get("token");
-
+            
             if (!token) {
                 navigate('/register/error', { replace: true });
                 return;
@@ -28,7 +29,7 @@ const Verification = () => {
             }
         }
         verifyUserEmail();
-    }, [searchParams, navigate])
+    }, [token, navigate])
 
     return (
         <div className="d-flex align-items-center justify-content-center min-vh-100">

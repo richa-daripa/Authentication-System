@@ -10,10 +10,12 @@ import userRouter from './routes/userRoutes.js';
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-
-app.use(express.json());
 app.use(cookieParser());
-app.use(cors({ credentials: true }));  //to send the cookies in reponse
+app.use(cors({
+    origin: process.env.CLIENT_URL,
+    credentials: true   //to send the cookies in reponse
+}));
+app.use(express.json());
 
 connectToMongoDB();
 
